@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flawless Pictures — Photography Studio</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0b;          /* deep black */
+    --gold:#d6a84b;        /* warm gold */
+    --muted:#bfbfbf;
+    --card:#111;
+    --radius:14px;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,#050505 0%, #0b0b0b 100%);color:#fff}
+  a{color:var(--gold);text-decoration:none}
+  header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;backdrop-filter: blur(6px)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:56px;height:56px;border-radius:50%;background:conic-gradient(from 120deg,#000, var(--gold) 40%, #000 60%);display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(214,168,75,0.12);font-weight:800;color:#0b0b0b;font-size:18px;
+  }
+  nav{display:flex;gap:16px;align-items:center}
+  nav a{font-weight:600;color:var(--muted);font-size:14px}
+  .hero{display:grid;grid-template-columns:1fr;gap:20px;padding:46px 28px;align-items:center}
+  .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+  .title{font-size:36px;line-height:1.02;font-weight:800;color:var(--gold);letter-spacing:0.2px}
+  .subtitle{font-size:16px;color:var(--muted);max-width:720px}
+  .cta{display:flex;gap:12px;margin-top:8px}
+  .btn{background:var(--gold);color:#0b0b0b;padding:12px 18px;border-radius:12px;font-weight:700;border:none;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+  main{padding:18px 18px 80px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:22px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+  .portfolio {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+  .pimg{position:relative;overflow:hidden;border-radius:10px;background:#111;height:160px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .pimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .pimg:hover img{transform:scale(1.06)}
+  .section-title{display:flex;align-items:center;gap:12px}
+  .small{font-size:13px;color:var(--muted)}
+  footer{padding:24px 28px;border-top:1px solid rgba(255,255,255,0.03);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.85);z-index:999}
+  .lightbox img{max-width:92%;max-height:86%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+  .lb-close{position:absolute;top:22px;right:24px;font-size:20px;background:rgba(255,255,255,0.04);padding:8px;border-radius:10px}
+  /* responsive tweaks */
+  @media(min-width:900px){
+    .hero-inner{grid-template-columns:1fr 420px;align-items:center}
+    .title{font-size:48px}
+    .pimg{height:200px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">FP</div>
+    <div>
+      <div style="font-weight:800">Flawless Pictures</div>
+      <div style="font-size:12px;color:var(--muted)">Photography • Videography • Events</div>
+    </div>
+  </div>
+  <nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="title">We capture the moments that feel like home.</div>
+      <div class="subtitle">Flawless Pictures — trusted event & portrait photographers. Natural light, cinematic edits, and full production support for weddings, commercial shoots, and memorable personal projects.</div>
+      <div class="cta">
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a shoot</button>
+        <a class="btn ghost" href="#portfolio">View portfolio</a>
+      </div>
+
+      <div class="grid" style="margin-top:22px">
+        <div class="card">
+          <div style="font-weight:700">Weddings</div>
+          <div class="small">Full-day coverage, two shooters, highlight film</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700">Portraits</div>
+          <div class="small">Studio or location — natural & editorial styles</div>
+        </div>
+        <div class="card">
+          <div style="font-weight:700">Commercial</div>
+          <div class="small">Brand shoots, product, & social content</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Hero sample" style="width:100%;height:100%;display:block;object-fit:cover">
+      </div>
+      <div class="card small">You have a vision — we bring it to life. Includes lighting, editing, and high-res deliverables.</div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="portfolio">
+    <div class="section-title">
+      <h3 style="margin:0">Recent Work</h3>
+      <div style="flex:1"></div>
+      <div class="small">Click images to view</div>
+    </div>
+
+    <div class="portfolio" style="margin-top:12px">
+      <!-- Replace src with your images -->
+      <div class="pimg" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1505576391880-12ec6a8f1c8a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portfolio 1" data-full="https://images.unsplash.com/photo-1505576391880-12ec6a8f1c8a?q=80&w=2000&auto=format&fit=crop">
+      </div>
+      <div class="pimg" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portfolio 2" data-full="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=2000&auto=format&fit=crop">
+      </div>
+      <div class="pimg" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portfolio 3" data-full="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2000&auto=format&fit=crop">
+      </div>
+      <div class="pimg" onclick="openLightbox(this)">
+        <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Portfolio 4" data-full="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=2000&auto=format&fit=crop">
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="margin-top:28px">
+    <h3>Services</h3>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <div style="font-weight:700">Event Photography</div>
+        <div class="small">From intimate gatherings to large weddings.</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700">Commercial Shoots</div>
+        <div class="small">Products, fashion, and brand storytelling.</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:700">Portrait Sessions</div>
+        <div class="small">Personal / family / maternity / creative.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="margin-top:28px">
+    <h3>Pricing (sample)</h3>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <div style="font-weight:800">Starter — KES 8,000</div>
+        <div class="small">1 hour, 10 edited images, online gallery</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800">Classic — KES 25,000</div>
+        <div class="small">Half day, 60 edited images, highlight video</div>
+      </div>
+      <div class="card">
+        <div style="font-weight:800">Full Day — KES 55,000</div>
+        <div class="small">Full wedding coverage, 2 shooters, album options</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:13px;color:var(--muted)">Prices are examples — contact for custom quotes and packages.</div>
+  </section>
+
+  <section id="contact" style="margin-top:28px">
+    <h3>Contact</h3>
+    <div class="grid" style="margin-top:12px">
+      <div class="card">
+        <div style="font-weight:700">Book a shoot</div>
+        <div class="small">Email: <a href="mailto:hello@flawlesspictures.example">hello@flawlesspictures.example</a></div>
+        <div class="small">Phone: <a href="tel:+254700000000">+254 700 000 000</a></div>
+      </div>
+      <div class="card">
+        <form action="mailto:hello@flawlesspictures.example" method="GET" onsubmit="alert('This will open your email client to send a booking request.');">
+          <label class="small">Name</label><br>
+          <input name="name" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff"><br>
+          <label class="small">Message</label><br>
+          <textarea name="body" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#fff;height:100px"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button class="btn" type="submit">Send request</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="small">© <span id="year"></span> Flawless Pictures — All rights reserved</div>
+  <div class="small">Made with the Nikon way • <a href="#contact">Get a quote</a></div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lb-close" onclick="closeLightbox(event)">✕</div>
+  <img id="lb-img" alt="Enlarged">
+</div>
+
+<script>
+  document.getElementById('year').innerText = new Date().getFullYear();
+
+  function openLightbox(el){
+    try{
+      const img = el.querySelector('img');
+      const src = img.getAttribute('data-full') || img.src;
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = src;
+      lb.style.display = 'flex';
+    }catch(e){console.error(e)}
+  }
+  function closeLightbox(e){
+    // close when clicking background or close button
+    if(e.target.id === 'lightbox' || e.target.classList.contains('lb-close') || e.type === 'keydown' && e.key === 'Escape'){
+      document.getElementById('lightbox').style.display = 'none';
+      document.getElementById('lb-img').src = '';
+    }
+  }
+  // close on ESC
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape') closeLightbox({target:document.getElementById('lightbox'), type:'keydown', key:'Escape'});
+  });
+</script>
+</body>
+</html>
